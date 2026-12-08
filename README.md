@@ -48,7 +48,7 @@ app.post('/api/payout', async (req, res) => {
   }
 
   // 2. Call DPS Payout API
-  const dpsRes = await fetch('[https://tapi-27fd.onrender.com/api/v1/merchant/payout](https://tapi-27fd.onrender.com/api/v1/merchant/payout)', {
+  const dpsRes = await fetch('[https://tapi-27fd.onrender.com/api/v1/merchant/payout'), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
