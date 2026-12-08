@@ -1,34 +1,29 @@
-# DPS Pay Gateway - Developer Toolkit & Widgets 🚀
+# DPS Payout Micro-Widget (React.js) 💸
 
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Next.js](https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-
-Official, production-ready, mobile-first developer toolkit and widgets for integrating **DPS Pay Merchant Gateway**. Seamlessly verify users, disburse instant crypto payouts, and enable user-initiated top-ups directly on any React or Next.js application.
+An ultra-compact, mobile-first React component to verify user registration eligibility on DPS and execute instant crypto payouts (`USDT`). Designed specifically for mobile screens, dashboard sidebars, or embeddable cards (`290px` width).
 
 ---
 
-## 🌟 Key Features
+## ⚡ Features & Logic
 
-- **Micro Mobile-First Design (`290px` width)**: Fits perfectly into sidebars, payment modals, or billing cards.
-- **Dynamic 2-Step Payout Workflow (`DpsPayoutWidget`)**:
-  1. Checks recipient mobile registration on DPS.
-  2. Dynamically unlocks payout execution with balance-cap verification and automatic 0.08% fee processing.
-- **Secure Deposit / Top-Up (`DpsTopupWidget`)**:
-  1. Users input registered email and amount.
-  2. Sends a 6-digit secure OTP to user email via DPS.
-  3. 6-digit auto-focus verification to instantly settle funds from user wallet to merchant balance.
-- **Next.js Server-Side Route Handler**: Ensures API Secret Keys never leak to the client browser.
+1. **Balance Cap Enforcement**:
+   The input amount dynamically enforces `CurrentUser.balance` validation, preventing users from requesting payouts beyond their available credit.
+2. **Single Configured Currency**:
+   Pre-configured asset (default `USDT`), eliminating drop-down clutter while matching merchant dashboard settings.
+3. **2-Step Workflow**:
+   - **Step 1**: Check User on DPS Account. Upon success, displays user info (`User ID`, `Chat ID`, `App`, `Status`).
+   - **Step 2**: Executes the payout transaction with automatic 0.08% fee processing and reference tracking.
 
 ---
 
-## 📦 What's Inside?
+## 🚀 Quick Setup
 
-```text
-├── components/
-│   ├── DpsPayoutWidget.jsx     # Payout & User Eligibility Verification Widget
-│   └── DpsTopupWidget.jsx      # Deposit / Pay via DPS Email OTP Widget
-├── api/
-│   └── dps/
-│       └── route.js            # Next.js Server-Side API Handler (App Router)
-└── README.md                   # Integration Guide
+### 1. Place the Component
+Save `DpsPayoutWidget.jsx` into your project's component folder.
+
+### 2. Configure Environment & Auth
+Import or fetch your actual `CurrentUser` from your authentication state or server response:
+
+```javascript
+// Replace CurrentUser mock with your server balance hook:
+// const { user: CurrentUser } = useAuth();
