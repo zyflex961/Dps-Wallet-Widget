@@ -2,6 +2,12 @@
 
 An ultra-compact, mobile-first React component to verify user registration eligibility on DPS and execute instant crypto payouts (`USDT`). Designed specifically for mobile screens, dashboard sidebars, or embeddable cards (`290px` width).
 
+And both of these are complete React-based widgets. 
+
+All you have to do is generate your secret key from DPS and display this page wherever you want on the front-end.  
+
+You can simply render both these top-ups and payouts and connect them to your backend so that your user's balance is also updated. 
+
 ---
 
 ## ⚡ Features & Logic
